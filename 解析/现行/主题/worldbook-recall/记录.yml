@@ -1,0 +1,224 @@
+主题: worldbook-recall
+名称: 世界书召回与注入
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已合并
+范围: story/script 原生前台的世界书来源、分类、召回、注入、历史沉淀和主动查询
+
+事实:
+  - 编号: worldbook.channel.effective
+    结论: 当前通道枚举只有 prefix 与 tail，并且只对常驻条目生效；非常驻条目不会因旧通道字段被固定到前缀或尾部。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-channel.js
+        符号: WORLD_BOOK_CHANNELS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-channel.js
+        符号: worldBookChannel
+
+  - 编号: worldbook.classification.five-kinds
+    结论: 条目按静态常驻、静态尾注、静态可选、动态常驻和动态条件五类处理；只含人物名的宏会先替换身份名，再回到静态分类。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-entry-classification.js
+        符号: classifyWorldbookEntry
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-entry-classification.js
+        符号: withIdentityNames
+
+  - 编号: worldbook.auto.defaults
+    结论: 原生正文每轮最多新选 5 条静态可选世界书，默认总预算 8192；激活路径采用软上限和两倍硬上限，静态自动注入则在放不下时跳过当前条目并继续尝试后面的候选。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-auto-injection.js
+        符号: MAX_ENTRIES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: DEFAULT_WORLD_BOOK_TOKEN_BUDGET
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: activateWorldBook
+
+  - 编号: worldbook.history.read-only
+    结论: 条目随成功提交写入助手消息的 worldbookEntries；后续从权威历史生成只读块，压缩、隐藏、删除、回退或重生成后不再继续投影旧记录。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-auto-injection.js
+        符号: activeHistoryWorldbookEntries
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-auto-injection.js
+        符号: mergeWorldbookHistoryEntries
+
+  - 编号: worldbook.query.limits
+    结论: 世界书文件查询默认最多列 10 个候选、关键词最长 500 字符、单次正文最多 8000 码点分页；一次正文生成累计最多 20 次查询。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-files.js
+        符号: LOREBOOK_MAX_CANDIDATES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-files.js
+        符号: LOREBOOK_MAX_KEYWORD
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-files.js
+        符号: LOREBOOK_PAGE_SIZE
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/foreground-worldbook-limit.js
+        符号: createForegroundWorldbookLimit
+
+  - 编号: worldbook.plugin.strategy
+    结论: 第三方策略只替换静态可选条目的选择；宿主保留五条上限、预算、冷却、历史沉淀和常驻通道。多策略或非法结果回退内置策略。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-strategies.js
+        符号: createWorldbookStrategies
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-auto-injection.js
+        符号: createWorldbookAutoInjection
+
+  - 编号: worldbook.screening.retired
+    结论: 旧的每轮后台世界书模型筛选不再属于当前常规任务，设置归一化固定关闭该字段。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/tavern-settings.js
+        符号: normalizeBackgroundTasks
+
+  - 编号: worldbook.scan.defaults
+    结论: 书级扫描深度默认 2 条消息、最大 1000；递归、大小写和整词匹配默认关闭，条目可覆盖扫描深度和匹配选项。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: worldBookSettings
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: historyScanDepth
+
+  - 编号: worldbook.token.estimate
+    结论: 本地估算把 ASCII 字符按四分之一、非 ASCII 码点按 0.6 计算并向上取整；激活路径每条默认再加 2，采用 tokenBudget 软目标和两倍硬上限，达到软限或会超硬限后停止后续计费条目。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: estimateWorldBookTokens
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-activation.js
+        符号: activateWorldBook
+
+  - 编号: worldbook.title-hints.budget
+    结论: 通用标题提示预算为 256 token；预算不足时跳过放不下的标题并继续尝试后面的候选，不把所有标题统一截成固定长度。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-title-hints.js
+        符号: TITLE_HINT_TOKEN_BUDGET
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-title-hints.js
+        符号: formatWorldbookTitleHints
+
+  - 编号: worldbook.script-projection.limit
+    结论: 模板激活请求从同一书快照和原始变量重复投影，最多尝试 16 次直到激活集合稳定；超过上限时保留投影错误。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-recall.js
+        符号: projectWorldBookRequest
+
+  - 编号: worldbook.skill.entries
+    结论: 标题中的 [skill] 标记会把启用的世界书条目提取为卡内 Skill，名称取标记后的标题文本或回退键名；目录描述优先取 keys 合并内容，其次读 frontmatter 的 description 或首行描述，正文支持 {{user}} 与 {{char}} 替换。[skill-ref:父级] 及其兼容写法会按父级名称挂为参考，父级不存在或禁用时忽略；这些条目从普通常驻、动态召回、标题提示和前缀投影中排除。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-skill-entries.js
+        符号: parseWorldbookSkillTag
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-skill-entries.js
+        符号: extractWorldbookSkills
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/foreground-worldbook.js
+        符号: projectNativeWorldbook
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-virtual-state.js
+        符号: visibleVirtualSourceEntries
+
+  - 编号: worldbook.mvu-code.visibility
+    结论: 标题以 [mvu_code] 开头的世界书条目只作程序职责说明，普通世界书召回、查询和门控投影都排除它；世界书门控不能覆盖或强制启用该条目，标记本身不执行代码，也不声明变量分类。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-mvu-entry.js
+        符号: isMvuCodeEntry
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-gate.js
+        符号: applyWorldbookGateOverrides
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-recall.js
+        符号: projectWorldBookRequest
+
+  - 编号: worldbook.skill.runtime
+    结论: 卡内 Skill 只加入当前故事或剧本对局的前台可用列表，不进入普通模型故事、后台阶段导演或其他会话的目录；宿主把名称和短描述发布为 Skill 目录，模型通过 tavern_use_skill 的 load 读取主条目、read_reference 读取附属参考。目录内容改变时宿主按版本生成一次轻量更新提示，工具关闭或条目被本局禁用时对应 Skill 不发布。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-skill-scope.js
+        符号: resolveWorldbookSkillChat
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/host/skills.js
+        符号: playSkillsFor
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/play-skill-context.js
+        符号: publishPlaySkillCatalog
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/tools/skills.js
+        符号: registerSkillTools
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/worldbook-skill-changes.js
+        符号: appendWorldbookSkillChanges
+
+未确认:
+  - 本地 token 估算不是供应商 tokenizer；真实计费、上下文窗口和缓存命中未在外部模型上验证。
+  - 动态/尾注路径与静态自动注入对占位消息的处理存在源码差异，尚未在真实对话中复现。
+  - 第三方插件提供扫描文本和直接世界书来源的具体内容未逐个审计。
+  - 世界书 Skill 只完成源码核对和纯模块断言，未在真实模型对局中验证目录是否被正确采用、参考读取是否完整以及实际上下文成本。

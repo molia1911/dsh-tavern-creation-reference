@@ -1,0 +1,87 @@
+主题: turn-commit-rollback
+名称: 回合提交与状态回退
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 已登记当前概览与共享规则，插件细节仍分散在对应插件资料中
+范围: 后台任务边界、正文提交、变量和插件派生结果、旧结果失效、重生成、分叉与回退
+
+事实:
+  - 编号: turn.background.current-scope
+    结论: 当前常规后台设置只保留变量结算、候选项提醒、后台预设和固定关闭的旧世界书筛选；自动姿势、旧台账与后台自动人物设计不再是常规任务。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/tavern-settings.js
+        符号: normalizeBackgroundTasks
+
+  - 编号: turn.body-first
+    结论: 成功正文先写入剧情时间线并形成检查点；变量和可选插件结算属于后续派生结果，结算失败不会撤销已经提交的正文。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/hooks/turn-lifecycle.js
+        符号: registerTurnLifecycleHooks
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-timeline.js
+        符号: createStoryTimeline
+
+  - 编号: turn.version.invalidates-old-work
+    结论: 正文提交会推进版本；回退、重生成或下一轮改变当前正文后，仍持有旧分支或旧版本的异步结果不能写入新剧情。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-timeline.js
+        符号: advanceStoryRevision
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-timeline.js
+        符号: basedOnStillCurrent
+
+  - 编号: turn.checkpoint.limit
+    结论: 时间线只保留最近 40 个正文检查点；回退读取并消费最近检查点，再为后续延续建立新的分支身份。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-timeline.js
+        符号: createStoryTimeline
+
+  - 编号: turn.mvu.derived
+    结论: MVU 结算在正文之后针对固定分支和版本运行；写入校验属于派生任务自身，失败时可单独重试，不应重新生成正文。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-background-settlement.js
+        符号: createMvuSettlementModule
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-settlement-engine.js
+        符号: createMvuSettlementEngine
+
+  - 编号: turn.plugin.task-version
+    结论: 插件后台任务携带当前轮与正文版本；正文改写或重生成后，旧任务结果以版本不符被拒绝，不能覆盖当前轮数据。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: createPluginTaskExecution
+
+  - 编号: turn.game-mode.revision
+    结论: 插件自定义玩法把游标、快照和已接受动作保存为一份事务文档；执行使用幂等动作标识和 revision 检查，旧 revision 的操作必须刷新后重试。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-game-mode.js
+        符号: createPluginGameModes
+
+未确认:
+  - 具体可选插件的设置和组合效果仍以各插件源码为准；本记录不把所有叙事插件视为核心默认行为。
+  - 重生成与回退的完整界面操作组合未在隔离对局中全部重放。

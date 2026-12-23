@@ -1,0 +1,116 @@
+主题: frontend-runtime
+名称: 前端制作与美化
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已用同提交可读浏览器源码和安装内页面合同核对；目标浏览器未实机确认
+范围: 卡片 HTML 层 dsh_stage、卡页面声明、DshCardPage 公开入口、iframe 信任、布局和生命周期
+
+事实:
+  - 编号: frontend.card-stage.projection
+    结论: extensions.dsh_stage 是单份 HTML 表现层；HTML 上限 2 MB，模式支持 layers 与 takeover，layers 区域支持 backdrop、hud，HUD 宽度夹在 200–560、缺省 300，并生成内容修订哈希和受控主题变量。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-stage.js
+        符号: projectCardStage
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-stage.js
+        符号: CARD_STAGE_MAX_HTML
+
+  - 编号: frontend.card-stage.document-order
+    结论: 卡片 HTML 层 iframe 文档依次加入基础重置样式、区域过滤、主题变量、dshStage 桥接脚本、按需舞台组件库，最后才是卡自己的 HTML。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/card-stage.js
+        符号: buildCardStageContent
+
+  - 编号: frontend.card-stage.api
+    结论: window.dshStage 提供版本、当前区域、宿主、ready、变量读取和订阅、正文安全区域、舞台组件/lib 地址、消息读取，以及仅 takeover 区域可用的 send(text)。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/card-stage.js
+        符号: installCardStageSdk
+
+  - 编号: frontend.card-stage.sandbox
+    结论: 当前 dsh_stage 专用构建参数把 trustedCardMode 固定为 false，iframe 因而设置 sandbox="allow-scripts"；一般人物卡渲染设置中的 trustedCardMode 默认 true 是另一条路径，不能直接套给 dsh_stage。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/card-stage.js
+        符号: cardStageFrameProps
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/card-stage.js
+        符号: mountCardStageRegion
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/tavern-settings.js
+        符号: trustedCardMode
+
+  - 编号: frontend.card-pages.validation
+    结论: extensions.dsh_tavern.pages 最多 8 页，只接受固定字段集合；页面 id、名称、快捷键、入口、开局页、窗口或全屏、关闭控制、账本、人物和预加载都有静态校验，非法时返回 CARD_PAGES_INVALID。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: validateCardPages
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: validatePage
+
+  - 编号: frontend.card-pages.static-sections
+    结论: 卡页面可读的账本分区限定为 location、locationPath、items、npcs、scenes、itemLog、updatedTurn；可用窗口尺寸为 window、full，图标和快捷键也由固定清单限制。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: STATUS_PANEL_LEDGER_SECTIONS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: STATUS_PANEL_SIZES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: CARD_PAGE_SHORTCUT_KEYS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-status-panel.js
+        符号: CARD_PAGE_ICONS
+
+  - 编号: frontend.card-page-opening
+    结论: 卡页面读取人物卡开局时走独立的开局投影入口，返回值基于卡的当前开局设置与用户称呼，不自行改写原卡。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-page-opening.js
+        符号: projectCardPageOpening
+
+  - 编号: frontend.dsh-card-page.contract
+    结论: 舞台页面前置脚本向受信任和沙箱页面注入同一个 window.DshCardPage 对象；源码确认页面快照与订阅、关闭请求与标题菜单、页面导航、设置、输入填充、素材、插件面板、舞台动作、开局与标题菜单、页面小存储、声音和标题接口，并按 perform/game 条件提供 capabilities。安装内页面合同用于核对面向制作者的完整方法表。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/packages/dsh-tavern-stage/src/client/status-panel.cjs
+        符号: cardPagePrelude
+      - 来源: 安装内页面合同
+        根: install
+        路径: presets/tavern/skills/stage/references/page-contract.md
+        符号: 页面合同
+
+未确认:
+  - 安装包本身仍不带完整可读的浏览器源文件；本轮使用同提交上游可读源码和安装内页面合同交叉核对，没有重新构建客户端，也没有在真实浏览器中全面重放页面。
+  - 素材读取、音视频播放、热更新、窄屏、辅助功能和沙箱／受信任模式的全部组合未实机测试。

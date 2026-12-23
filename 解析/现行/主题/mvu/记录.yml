@@ -1,0 +1,195 @@
+主题: mvu
+名称: MVU 变量系统
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已合并
+范围: 初值、取值限制、变量分类、写入门、后台结算、效果提交、可见性、卡检查与存档迁移
+
+事实:
+  - 编号: mvu.limits.fields
+    结论: limits 支持 min、max、values、integer、meter、cap、maxStep、clamp 八个字段；values 与 integer 不自动收回，clamp 可结合 min、max、maxStep 或 meter 使用，meter 不能写 values 或 maxStep，cap 与 max 互斥。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-limits.js
+        符号: normalizeRule
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-limits.js
+        符号: clampToLimit
+
+  - 编号: mvu.limits.initial-and-change
+    结论: 卡检查要求所有可解析初值自身满足 limits；正式游玩只检查真正变化的叶子及其派生关系，后台不替普通范围错误悄悄截断。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-limits.js
+        符号: initialMvuLimitViolations
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-write-gate.js
+        符号: createMvuWriteGate
+
+  - 编号: mvu.classification.ownership
+    结论: 变量区分为仅模型管理、仅程序管理和共同管理；仅程序管理路径从后台变量、schema 和 limits 中移除，共同管理可要求 deltaOnly 或拒绝整对象操作。分类优先级为插件、卡外部声明、初值内联，未声明路径默认仅模型管理。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-classification.js
+        符号: resolveMvuClassification
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-classification.js
+        符号: matchMvuClassification
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-classification.js
+        符号: pruneVariablesForSettlement
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-classification.js
+        符号: pruneSchemaForSettlement
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-classification.js
+        符号: filterLimitsForSettlement
+
+  - 编号: mvu.write-gate.sources-and-owner
+    结论: 八类写入来源共用检查；script、widget、plugin 不能直接写规则拥有的路径，后台结算在请求前移除规则路径，规则工具和其他宿主写入仍经过同一范围检查。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-write-gate.js
+        符号: OWNER_REFUSED
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-write-gate.js
+        符号: createMvuWriteGate
+
+  - 编号: mvu.write-gate.operation-contracts
+    结论: 后台整对象替换、删除或移动混合容器时，若容器含程序管理子字段会被拒绝；deltaOnly 路径禁止用 replace 提交绝对值，只接受 delta 净变化。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-write-gate.js
+        符号: checkOperationContracts
+
+  - 编号: mvu.write-gate.host-all-or-nothing
+    结论: admitMvuWrite 用于整份变量对象的宿主写入；有任何失败时整体拒绝并给出失败项，不保存部分结果，可 clamp 的值按规则收回。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-write-gate.js
+        符号: admitMvuWrite
+
+  - 编号: mvu.settlement.segmented
+    结论: 后台分段提交按重叠指针分组；互不重叠且通过的段可以保留，失败段连同当前值、允许范围和原因退回，重试不能重复提交已保留段。尝试耗尽或模型放弃时，已通过段保存，未通过段丢弃。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-background-settlement.js
+        符号: segmentedRejection
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-background-settlement.js
+        符号: applySubmission
+
+  - 编号: mvu.settlement.delivery
+    结论: 结算引擎按消息保存基线、待提交内容、operation、分支、正文版本、脚本生命周期和 swipe；等待任务重试只重新投递已保存操作，不重新请求模型。后台失败但已有规则工具结果时，可以只写入工具算定的值。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-settlement-engine.js
+        符号: createMvuSettlementEngine
+
+  - 编号: mvu.effect.version-guard
+    结论: 结算先生成仅含允许对象的可序列化效果，应用时再次核对对话、会话、分支、正文版本、脚本生命周期、swipe 和可选原值；版本不匹配时以 STALE_SETTLEMENT_EFFECT 拒绝旧效果。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-settlement-effect.js
+        符号: createMvuSettlementEffect
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-settlement-effect.js
+        符号: applyMvuSettlementEffect
+
+  - 编号: mvu.visibility.modes-and-reveal
+    结论: 可见性有 masked、trend、tiered、unlisted 四模式及隐藏路径通配和优先级；revealWhen 当前会由带变量上下文的读取执行，支持对象或全部满足的数组，回执无上下文时仍遮蔽。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-visibility.js
+        符号: normalizeSingleMvuVisibilityRule
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-visibility.js
+        符号: isMvuPathRevealed
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-visibility.js
+        符号: maskMvuReceipt
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-visibility.js
+        符号: restoreHiddenMvuStatData
+
+  - 编号: mvu.card.check
+    结论: 卡检查静态核对开场与 initvar 条目、结构一致性、limits 与初始值、变量分类、隐藏路径、更新规则、状态标记正则、面板脚本语法和面板引用路径，不执行卡脚本。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-card-check.js
+        符号: checkMvuCard
+
+  - 编号: mvu.apply-and-migrations
+    结论: 转换工具统一写入初值、规则、状态标记、查看正则和隐藏模型标签的正则；热更新变量支持最多 100 项声明式迁移，操作为 move、remove、convert、map、meter、add，按 id 与计划散列避免重复执行，不运行任意 JavaScript。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-card-apply.js
+        符号: planMvuApply
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/live-card-update.js
+        符号: validateStateMigrations
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/live-card-update.js
+        符号: migrateCardSnapshots
+
+  - 编号: mvu.panel-derived.on-panel-edit
+    结论: 派生节点可选开启 onPanelEdit，默认关闭且开启时必须声明 deps；保存原生变量面板时，宿主先按卡片规则处理草稿，只有依赖值实际改变才按依赖顺序同步执行所选纯函数节点，when 返回 false 时跳过。输入输出限已声明依赖及有限数字、字符串或布尔值，目标须预先存在且类型不变；计算失败、来源与结果冲突或派生结果仍需再次限幅时，整次修改不保存，也不调用模型或运行 modulate、tick、derive。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-derived-graph.js
+        符号: normalizeDerivedSpec
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-panel-derived.js
+        符号: derivePanelEdit
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/mvu-panel-derived.js
+        符号: pendingPanelUpdate
+
+未确认:
+  - 没有在真实模型和完整对局上逐项重放 provider、分段提交、并发改写和全部迁移操作组合。
+  - 第三方插件或模组自己的派生图、阻尼和规则关系未逐个审计；共享写入门与控制器接口已验证。
+  - 安装包自带的部分技能参考仍把 revealWhen 写成暂不执行，与当前源码冲突，以本记录所述源码为准。
+  - onPanelEdit 的面板保存重算只完成源码核对和纯模块断言，未在真实浏览器面板中逐项操作，也未覆盖所有控制器组合。

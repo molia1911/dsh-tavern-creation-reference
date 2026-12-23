@@ -1,0 +1,246 @@
+主题: plugin-runtime
+名称: 插件接口与变量结算
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已重写；浏览器接口已补同提交可读上游源码证据
+范围: 插件清单与能力、宿主和浏览器扩展、提示词／世界书、玩法、后台任务、变量控制器、持久数据、媒体和停用接口
+
+事实:
+  - 编号: plugin.manifest.api-version
+    结论: 当前 Tavern 插件接口总版本为 8；插件 package.json 至少需要非空字符串 name 和 version，各具体能力另有独立版本或布尔标记。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-manifest.js
+        符号: TAVERN_PLUGIN_API_VERSION
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-manifest.js
+        符号: pluginManifestProblem
+
+  - 编号: plugin.capabilities.runtime
+    结论: capabilities 是冻结对象，只按宿主实际依赖暴露可用能力；writingPreparation 能力版本为 8，其他能力包含玩法、世界书、生成器、控制器、素材、设置和决策等独立键。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: capabilities
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: createTavernPluginApi
+
+  - 编号: plugin.scope.card
+    结论: 插件注册和数据访问受所属插件及游戏／卡作用域约束；随卡插件只能操作所属卡的对局，玩家在某局停用插件后任务和玩法应拒绝继续使用。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-plugins.js
+        符号: createCardPlugins
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: createTavernPluginApi
+
+  - 编号: plugin.data.scope-and-size
+    结论: 插件数据分为按轮、按局和插件全局三路；按轮写入可带 textVersion 并拒绝过期写入，单个插件全局数据按 JSON UTF-8 字节最多 256 MiB。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-data-store.js
+        符号: MAX_PLUGIN_DATA
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: saveTurnData
+
+  - 编号: plugin.game-mode.transaction
+    结论: 插件玩法把游标、快照和已接受动作保存在一份文档，按 revision 检查并发并用 actionId 防止重放；玩法文档按回合保留 30 个撤销回合、当前加 30 个前后窗口，总帧窗口 31；单个快照最多 8 MiB，整份文档最多 64 MiB。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-game-mode.js
+        符号: UNDO_TURNS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-game-mode.js
+        符号: MAX_FRAMES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-game-mode.js
+        符号: createPluginGameModes
+
+  - 编号: plugin.task.limits
+    结论: 当前一次插件后台任务最多声明 32 个工具、最多调用 16 次工具且可调高到 32；任务提示和上下文各最多 100000 字符、输入最多 4000 字符、普通工具结果截到 20000 字符；结算任务超时上限 300000 毫秒，普通和手动任务 600000 毫秒。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: MAX_PLUGIN_TASK_TOOL_RESULT
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: MAX_TASK_TOOLS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: MAX_TOOL_CALLS_PER_TASK
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: SETTLEMENT_TASK_TIMEOUT_MS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-task-execution.js
+        符号: createPluginTaskExecution
+
+  - 编号: plugin.game-mode.handoff
+    结论: 插件玩法可声明 handoff 适配器，以正整数 contractVersion、initialize、可选 supports 和 deferAutoStart 在玩法插件之间交接；快照需带摘要并由宿主核对。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-game-mode.js
+        符号: normalizeHandoffConfig
+
+  - 编号: plugin.media.limits
+    结论: 媒体条目必须绑定正文版本；当前每局默认最多 50000 条、每条 data 最多 64 KB、每轮最多签发 20 条、同插图保留 8 份旧图，文本字段最多 500 字符、提示词最多 12000 字符、操作最多 4 个。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-media.js
+        符号: DEFAULT_MAX_ITEMS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-media.js
+        符号: MAX_DATA_BYTES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-media.js
+        符号: MAX_ISSUED_PER_TURN
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-media.js
+        符号: createPluginMedia
+
+  - 编号: plugin.callback.default-timeout
+    结论: 一般插件回调默认以 30000 毫秒为上限；世界书池等专用入口另设更短超时，第三方提示词和世界书条目还受单段与条目数上限约束。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/plugin-callback.js
+        符号: bounded
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: PLUGIN_TIMEOUT_MS
+
+  - 编号: plugin.programmatic.mvu-and-worldbook
+    结论: 随卡插件可用 registerMvuController 声明变量分类、依赖图派生、modulate、tick、手写 derive 和前台隐藏或显示选项；可用 registerWorldbookGate 注册按局面返回条目启用、正文、常驻或主关键词补丁的只读回调。两项注册都按插件作用域保存并返回撤销函数。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: registerMvuController
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: registerWorldbookGate
+
+  - 编号: plugin.programmatic.actions-and-sections
+    结论: 程序型卡可用 registerPlayerAction 绑定界面操作小卡片与准备函数；turnSection、candidateSection 和 settlementSection 分别注册本轮阅读、后台候选与变量结算的只读说明段落；onTurnSettled 在当前回复稳定提交后通知任务。注册回调都按当前插件与对局作用域执行，卸载时自动撤销。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: registerPlayerAction
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: turnSection
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: candidateSection
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: settlementSection
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: onTurnSettled
+
+  - 编号: plugin.ui.api-version
+    结论: 浏览器扩展接口对象当前 apiVersion 为 13；插件仍应按实际方法、能力字段或独立版本判断可用性，不能只凭总版本假定每个较新能力都存在。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        原文片段: "apiVersion: 13,"
+
+  - 编号: plugin.ui.panel-stage
+    结论: registerPanel 可声明舞台入口；stageOnly、stageSize、stageReader 和 roundAction 必须与 stage:true 配套，stageSize 只接受 window 或 full。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        原文片段: "registerPanel 的 stageReader 需要全屏舞台面板"
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        原文片段: "registerPanel 的 stageSize 只能是 window 或 full"
+
+  - 编号: plugin.ui.retired-stage-view
+    结论: registerStageView 已停用，调用只输出警告并返回空注销函数，不注册视图；舞台改由人物卡绑定的素材包与当前舞台实现绘制。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        符号: registerStageView
+
+  - 编号: plugin.ui.card-list-compat
+    结论: registerCardListView 仍保留注册和校验形式以兼容旧插件，但当前 Tavern 不再用自定义视图替换人物卡列表。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        符号: registerCardListView
+      - 来源: 源码
+        根: upstream
+        路径: tavern-plugin/src/client/features/plugin-extensions.js
+        原文片段: Character surfaces now always use Tavern’s shared grid; custom views are not rendered.
+      - 来源: 安装内插件接口参考
+        根: install
+        路径: presets/tavern/skills/tavern-plugin/references/plugin-api-ui.md
+        符号: registerCardListView
+
+  - 编号: plugin.ui.reference-coverage
+    结论: 当前接口参考按用途列出独立页面与舞台借用、面板、舞台设置、回合呈现、输入与消息动作、媒体、变量回执、调用通道、状态订阅、租约和资源入口；插件 UI 不能再只按旧版十八个注册方法理解。
+    类型: 安装参考说法
+    证据:
+      - 来源: 安装内插件接口参考
+        根: install
+        路径: presets/tavern/skills/tavern-plugin/references/plugin-api-ui.md
+        符号: registerGameModeView
+
+未确认:
+  - 浏览器接口已结合同提交可读上游源码与安装内参考核对；安装包本身仍只带压缩 client.js，且未逐个在真实浏览器中验证面板、舞台和示例。
+  - 第三方插件的每个玩法、生成器、MVU 控制器和媒体供应商未逐个审计；本文确认的是公开 API 宿主实现与共享约束。
+  - 32 工具、成员持久会话、完整分段结算、卸载竞态和媒体解码未在真实对局全部重放。
+  - 程序型卡的控制器、世界书门控、玩家行动小卡片和后台任务组合未在真实模型对局中逐项重放。

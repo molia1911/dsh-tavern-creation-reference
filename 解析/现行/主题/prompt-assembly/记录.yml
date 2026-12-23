@@ -1,0 +1,137 @@
+主题: prompt-assembly
+名称: 提示层装配
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已合并
+范围: story/script 原生前台、系统段落、历史投影、预设、完整提示词模板和工具相关提示词
+
+事实:
+  - 编号: prompt.request.positions
+    结论: 模型请求由系统固定段落、权威历史投影和当前轮附近材料共同组成；story.md 属于当前轮动态写作规则，不在固定 system 中。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/hooks/turn-lifecycle.js
+        符号: registerTurnLifecycleHooks
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/foreground-orchestration-strategies.js
+        符号: createNativePlayOrchestrationStrategy
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/turn-orchestration.js
+        符号: foregroundFrameInputs
+
+  - 编号: prompt.history.authoritative-chat
+    结论: 正文历史请求优先从权威 Chat.messages 重建；同一轮后续工具调用复用首步冻结前缀，不重新插入一套当前轮材料。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/chat-request-projection.js
+        符号: projectChatHistoryMessages
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/foreground-orchestration-strategies.js
+        符号: createNativePlayOrchestrationStrategy
+
+  - 编号: prompt.preset.three-phases
+    结论: 外部酒馆预设只在当前选中的一份中生效，条目按预设顺序映射到固定前段、当前轮中段和请求后段。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/runtime-preset-lifecycle.js
+        符号: projectRuntimePresetRequest
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/runtime-presets.js
+        符号: createRuntimePresetModule
+
+  - 编号: prompt.template.after-projection
+    结论: 完整酒馆提示词模板在权威历史、预设和工具历史投影之后运行，还可以改写最终 system 与 messages；后台、压缩和已投影请求不走同一路径。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/hooks/model-stream.js
+        符号: registerModelStreamHooks
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/vendor/st-prompt-template/host-build/projection.js
+        符号: projectTemplate
+
+  - 编号: prompt.tools.rewrite-instructions
+    结论: 最终保留的工具集合会决定 submit_story 提交说明、变量归属、附件说明和插件正文生成约定等提示词。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-tool-submission.js
+        符号: buildStorySubmitWireSchema
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/foreground-orchestration-strategies.js
+        符号: createNativePlayOrchestrationStrategy
+
+  - 编号: prompt.card-system-prompt.live-update
+    结论: 人物卡系统提示属于稳定快照；已开局后修改它不会重写原前缀，而是通过当前轮替换消息告知模型。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-system-prompt.js
+        符号: liveContextUpdate
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-system-prompt.js
+        符号: cardSystemPromptSnapshot
+
+  - 编号: prompt.reference-and-plugin.limits
+    结论: 人物卡工作台参考段和第三方系统、本轮段落单段上限均为 8000 字符；第三方提示词回调默认 30 秒，世界书池 5 秒，世界书来源最多 20 条、每条 4000 字符。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: MAX_SECTION_TEXT
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: MAX_WORLDBOOK_ENTRIES
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: MAX_WORLDBOOK_ENTRY
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: PLUGIN_TIMEOUT_MS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/plugin-api.js
+        符号: POOL_TIMEOUT_MS
+
+  - 编号: prompt.template.runtime
+    结论: 完整模板由独立服务端进程按会话串行执行；默认桌面最多 2 个会话、移动端 1 个，冷启动并发 1，空闲桌面上限 120 秒、移动端 60 秒，单次执行上限 120 秒，可由环境变量或调用选项调整。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/server-template-runtime.js
+        符号: createServerTemplateRuntime
+        原文片段: timeoutMs = 120000
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/server-template-runtime.js
+        原文片段: "DSH_TAVERN_TEMPLATE_IDLE_MS', isMobileRuntime() ? 60000 : 120000"
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/server-template-runtime.js
+        原文片段: "DSH_TAVERN_TEMPLATE_MAX_SESSIONS', isMobileRuntime() ? 1 : 2"
+
+未确认:
+  - DSH 宿主最终如何序列化 Tavern 交出的系统段落和工具声明，未在安装包内逐行核对。
+  - 真实模型服务的提示缓存命中、token 计量与压缩比例未实机测量。

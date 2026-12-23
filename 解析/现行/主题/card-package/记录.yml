@@ -1,0 +1,86 @@
+主题: card-package
+名称: 卡包与交付格式
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 3.7.0 当前正文已按安装源码核对；没有重新导入实际成品卡包
+范围: .dshcard 容器、清单版本、导出结构、导入限制、文本素材和旧卡包格式区分
+
+事实:
+  - 编号: card-package.archive.container
+    结论: .dshcard 是可被 ZIP 读取的卡包；同时含 card.json 与 dsh.json 时按 DSH 卡包读取，只有 card.json 时按 CHARX 读取；dsh.json 的 format 必须是 dshcard。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: cardArchiveExtension
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: readCardArchive
+
+  - 编号: card-package.format.version
+    结论: 当前 DSH 卡包格式最高支持 formatVersion 为 2；普通导出写 1，带 base 的更新包写 2。导入器拒绝非整数或大于 2 的版本，读取 2 及以上版本时要求 base 为对象。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: DSH_CARD_FORMAT_VERSION
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: readCardArchive
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/dsh-card-export.js
+        符号: writeDshCard
+
+  - 编号: card-package.export.layout
+    结论: writeDshCard 将 card.json 规范为 chara_card_v3 / 3.0，并写入 dsh.json 清单；清单包含 format、formatVersion、card、plugins、packs 和调用方传入的扩展字段，可有 dependencies、defaults、textAssets、storyGraph。它先写入 card.json 与 dsh.json；有封面时写入 assets/icon/images/main.png，并在卡内用 embeded://assets/icon/images/main.png 引用；card.json 超过 128 MiB 会导出失败。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/dsh-card-export.js
+        符号: writeDshCard
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-assets.js
+        符号: MAX_CARD_JSON_BYTES
+
+  - 编号: card-package.import.structure
+    结论: dsh.json 中的插件路径必须是 plugins/<文件夹>/，文件夹名从字母或数字开始，只使用小写字母、数字、点、下划线和连字符，且包内该目录须有可读取的 package.json；素材包路径必须是 assets/<包名>/，不能使用 icon、emotion、background、user_icon、other 或以 x_ 开头的保留包名。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: readCardArchive
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: packPrefix
+
+  - 编号: card-package.text-assets
+    结论: dsh.json 的 textAssets 可声明剧本和文风参考两类文本；路径固定为 assets/x_dsh_text/script.txt 与 assets/x_dsh_text/style-reference.txt，文件必须是非空 UTF-8 文本且单个不超过 64 MiB；文风参考还允许 null、false 或 global。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-text-assets.js
+        符号: readCardTextAssets
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-text-assets.js
+        符号: MAX_TEXT_ASSET_BYTES
+
+  - 编号: card-package.bundle-distinction
+    结论: 导入器也识别 dsh-tavern-card-bundle.json 的旧卡包，并把读取结果标为 bundle；它不是 dsh.json 的 dshcard 清单，不能与 .dshcard 混写。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/card-archive.js
+        符号: readCardArchive

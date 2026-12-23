@@ -1,0 +1,95 @@
+主题: memory-compaction
+名称: 记忆与上下文压缩
+说明文件: 说明.md
+适用版本: 3.7.0
+安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+正文状态: 已登记当前事实与概览
+范围: 完整原文、Tavern 分卷压缩、DSH 原生压缩、历史回查、记忆簿、卡片记忆和工具结果裁剪
+
+事实:
+  - 编号: memory.chat.original-retained
+    结论: Tavern 的 Chat 分卷压缩只折叠模型可见历史并保存摘要卷，不删除 chat.messages 中的原始玩家输入和正文。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/chat-compaction.js
+        符号: compactChatHistory
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/chat-request-projection.js
+        符号: projectChatHistoryMessages
+
+  - 编号: memory.story.defaults
+    结论: 保留轮数默认是 10，最多受模型窗口 25% 约束；摘要卷默认最多占窗口 15%，未知窗口时使用 30000 token 的保底预算。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-compaction.js
+        符号: RETAINED_STORY_ROUNDS
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-compaction.js
+        符号: RETAINED_ROUNDS_WINDOW_SHARE
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/story-compaction.js
+        符号: storyVolumePlan
+
+  - 编号: memory.native.not-story-foreground
+    结论: DSH 原生 Agent 压缩仍用于后台 Agent 和卡片模式；当前 story/script 前台由 Tavern 自己的 Chat 分卷策略负责。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/host/compaction.js
+        符号: installTavernCompaction
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/host/compaction.js
+        原文片段: 前台游玩模式不再回落到改写原生 session.surface 的 compactNativePlayIfNeeded
+
+  - 编号: memory.history-recall.tool
+    结论: 正文模型可调用 tavern_recall_history，用本地 BM25 或按轮读取完整原文；回查结果不改摘要卷，也不写回固定历史前缀。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/history-recall.js
+        符号: HISTORY_RECALL_TOOL
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/domain/history-recall.js
+        符号: createHistoryRecall
+
+  - 编号: memory.book.rules
+    结论: 记忆簿由后台模型整理，程序负责合并、玩家编辑保护、固定条目保护、快照大小和本轮召回；默认最多保留 160 条、召回 6 条，整份快照不超过 52 KB。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/packages/dsh-tavern-memory-book/lib/book.mjs
+        符号: mergeEntries
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/packages/dsh-tavern-memory-book/lib/book.mjs
+        符号: recallEntries
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/packages/dsh-tavern-memory-book/lib/book.mjs
+        符号: MAX_ENTRIES
+
+  - 编号: memory.card-mode.only
+    结论: dsh-tavern-card-memory 只在卡片编辑模式的请求中自动召回，用于记录改卡偏好和排错经验，不记录角色剧情。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/packages/dsh-tavern-card-memory/index.js
+        符号: createCardMemory
+
+
+未确认:
+  - 未启动真实长局，不能确认当前运行进程已加载同一磁盘版本，也未判断摘要质量。
+  - Mnemon Source 的内部索引和搜索实现未逐行分析。
