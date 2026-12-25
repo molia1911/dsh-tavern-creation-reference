@@ -13,6 +13,8 @@
 配套读本：
 
 - [AIStudio开发交接](AIStudio开发交接.md)
+- [AIStudio自定义指令](AIStudio自定义指令.md)
+- [AIStudio网页端 GitHub 同步说明](AIStudio-GitHub同步说明.md)
 - [内容Agent创作交接](内容Agent创作交接.md)
 - [DSH-Tavern验收清单](DSH-Tavern验收清单.md)
 - [卡包与交付格式](../主题/card-package/说明.md)
@@ -42,7 +44,8 @@
 
 ## 模板状态
 
+- [AIStudio自定义指令](AIStudio自定义指令.md)
 - [AIStudio通用开场模板](AIStudio通用开场模板.md)
 - [Codex通用开场模板](Codex通用开场模板.md)
 
-两份模板已按配套交接、验收和卡包说明更新，可以作为新会话的开场模板使用；使用时仍要替换 `{{...}}` 占位内容，并按实际任务决定附带哪些材料。
+自定义指令用于 AIStudio 高级设置，两份模板用于新会话开场；已按配套交接、验收和卡包说明更新。使用时仍要替换 `{{...}}` 占位内容，并按实际任务决定附带哪些材料。

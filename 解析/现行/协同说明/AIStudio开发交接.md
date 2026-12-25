@@ -25,11 +25,15 @@ AIStudio 是 AIRP 卡的技术制作方：
 
 不同运行方式的能力边界不同。普通剧情中的世界书召回、侧栏和媒体生命周期不会自动套用到全屏 `gameMode`；需要时先读 [全屏 gameMode 吸收方案](../../外部资料/参考案例/dshcard-linwei/全屏gameMode吸收方案.md)。
 
+网页端 AIStudio 的长期自定义规则见 [AIStudio 自定义指令](AIStudio自定义指令.md)；网页工程和 GitHub 仓库的同步步骤见 [AIStudio 网页端 GitHub 同步说明](AIStudio-GitHub同步说明.md)。Pull、Push、冲突选择由用户在 AIStudio 界面确认，AIStudio 只输出建议和提交概要，不声称已经代按按钮。
+
 ## 先读哪些资料
 
 按任务读取，不要一次把所有文件塞进上下文：
 
 - 分工和流程：[AIRP卡开发工作分配](AIRP卡开发工作分配.md)
+- 长期通用规则：[AIStudio自定义指令](AIStudio自定义指令.md)
+- 网页端 GitHub 同步：[AIStudio-GitHub同步说明](AIStudio-GitHub同步说明.md)
 - 任务总入口：[3.7.0 开发说明](../开发说明/README.md)
 - 卡包格式：[卡包与交付格式](../主题/card-package/说明.md)、[人物卡与卡包](../开发说明/人物卡与卡包.md)
 - 程序化架构：[程序型人物卡](../开发说明/程序型人物卡.md)、[SKILL型AIRP卡与程序化架构](../开发说明/SKILL型AIRP卡与程序化架构.md)
@@ -53,6 +57,7 @@ AIStudio 是 AIRP 卡的技术制作方：
 5. 本地纯函数测试、静态检查、构建和打包结果。
 6. 需要内容 Agent 补齐的空位，以及仍然未知的宿主能力。
 7. 哪些结果只有在 DSH Tavern 实机中才能确认。
+8. 若连接了 GitHub，Push 前的建议提交标题、改动范围、验证结果和未验证项。
 
 AIStudio 不要把“文件生成、JSON 能解析、单元测试通过”写成“卡包已能在 DSH Tavern 中游玩”。
 
