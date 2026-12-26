@@ -16,6 +16,7 @@
 - 《AIRP 卡开发工作分配》
 - 《AIStudio 开发交接》
 - 《宿主页面格局与 AIS 前端边界》
+- 《DSH Tavern 3.7.0 官方界面参考截图》
 - 《DSH Tavern 验收清单》
 - 《卡包与交付格式》
 - 《SKILL 型 AIRP 卡与程序化架构》
