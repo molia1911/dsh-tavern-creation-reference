@@ -15,6 +15,7 @@
 - [AIStudio开发交接](AIStudio开发交接.md)
 - [AIStudio自定义指令](AIStudio自定义指令.md)
 - [AIStudio网页端 GitHub 同步说明](AIStudio-GitHub同步说明.md)
+- [宿主页面格局与 AIS 前端边界](宿主页面格局与AIS前端边界.md)
 - [内容Agent创作交接](内容Agent创作交接.md)
 - [DSH-Tavern验收清单](DSH-Tavern验收清单.md)
 - [卡包与交付格式](../主题/card-package/说明.md)

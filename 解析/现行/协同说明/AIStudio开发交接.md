@@ -27,6 +27,8 @@ AIStudio 是 AIRP 卡的技术制作方：
 
 网页端 AIStudio 的长期自定义规则见 [AIStudio 自定义指令](AIStudio自定义指令.md)；网页工程和 GitHub 仓库的同步步骤见 [AIStudio 网页端 GitHub 同步说明](AIStudio-GitHub同步说明.md)。Pull、Push、冲突选择由用户在 AIStudio 界面确认，AIStudio 只输出建议和提交概要，不声称已经代按按钮。
 
+前端设计前先读 [宿主页面格局与 AIS 前端边界](宿主页面格局与AIS前端边界.md)。它按隔离环境实机截图说明宿主已有控件、卡自绘界面和 AIS 自制范围；没有目标截图或布局说明时，先索要，不直接写完整前端。
+
 ## 先读哪些资料
 
 按任务读取，不要一次把所有文件塞进上下文：
@@ -34,6 +36,7 @@ AIStudio 是 AIRP 卡的技术制作方：
 - 分工和流程：[AIRP卡开发工作分配](AIRP卡开发工作分配.md)
 - 长期通用规则：[AIStudio自定义指令](AIStudio自定义指令.md)
 - 网页端 GitHub 同步：[AIStudio-GitHub同步说明](AIStudio-GitHub同步说明.md)
+- 页面格局与前端边界：[宿主页面格局与 AIS 前端边界](宿主页面格局与AIS前端边界.md)
 - 任务总入口：[3.7.0 开发说明](../开发说明/README.md)
 - 卡包格式：[卡包与交付格式](../主题/card-package/说明.md)、[人物卡与卡包](../开发说明/人物卡与卡包.md)
 - 程序化架构：[程序型人物卡](../开发说明/程序型人物卡.md)、[SKILL型AIRP卡与程序化架构](../开发说明/SKILL型AIRP卡与程序化架构.md)
