@@ -1,0 +1,19 @@
+{
+  "format": "dshcard",
+  "formatVersion": 1,
+  "card": {
+    "version": "1.0.0",
+    "title": "程序型卡插件界面示例",
+    "author": "DSH Tavern 创建参考"
+  },
+  "requires": {
+    "tavernApi": 2
+  },
+  "plugins": [
+    {
+      "name": "dsh-tavern-plugin-ui-demo",
+      "path": "plugins/plugin-ui-demo/",
+      "purpose": "在右侧状态栏注册可保存的示例分节，并渲染正文中的插件标记"
+    }
+  ]
+}
