@@ -6,7 +6,7 @@
 
 - **DSH Tavern 基座**：查 [主题说明与记录](解析/现行/主题/) 和 [核验工具](解析/证据/核验/工具/说明.md)。
 - **AIStudio／前后端开发工具**：先读 [AIRP 卡开发工作分配](解析/现行/协同说明/AIRP卡开发工作分配.md) 和 [AIStudio 开发交接](解析/现行/协同说明/AIStudio开发交接.md)，再按任务读 [开发说明](解析/现行/开发说明/README.md)。
-- **Codex、Gemini 等内容 Agent**：先读 [内容 Agent 创作交接](解析/现行/协同说明/内容Agent创作交接.md)，按 AIStudio 提供的内容填写位置表创作正文。
+- **Codex、Gemini 等内容 Agent**：先读 [内容 Agent 创作交接](解析/现行/协同说明/内容Agent创作交接.md)，按 AIStudio 提供的内容填写位置表创作正文。用户明确把人物卡读写或校验任务交给外部 Agent 时，再读 [外部 Agent 使用卡片工作台 MCP 与 Skill](解析/现行/协同说明/外部Agent的MCP与Skill接入.md)。
 - **实际验收**：按 [DSH Tavern 验收清单](解析/现行/协同说明/DSH-Tavern验收清单.md) 在隔离环境中导入 `.dshcard` 并游玩。
 
 ## 目录

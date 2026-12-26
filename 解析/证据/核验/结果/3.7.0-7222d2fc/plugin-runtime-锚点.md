@@ -37,6 +37,15 @@
 | plugin.programmatic.actions-and-sections | 源码 | install | `tavern-plugin/lib/plugin-api.js` | candidateSection | 2213 | 42867da3c46a | 命中 |
 | plugin.programmatic.actions-and-sections | 源码 | install | `tavern-plugin/lib/plugin-api.js` | settlementSection | 2212 | 4d98b5ca0f71 | 命中 |
 | plugin.programmatic.actions-and-sections | 源码 | install | `tavern-plugin/lib/plugin-api.js` | onTurnSettled | 994 | d09bcc3bb76f | 命中 |
+| plugin.mcp.card-workbench | 源码 | install | `bin/card-workbench-cli.mjs` | initCardWorkspace | 150 | 5be817f919bf | 命中 |
+| plugin.mcp.card-workbench | 源码 | install | `bin/card-workbench-cli.mjs` | resolveMcpInvocation | 126 | 24333ed1fd83 | 命中 |
+| plugin.mcp.card-workbench | 源码 | install | `bin/card-workbench-cli.mjs` | runCardMcp | 244 | 0b76d00c4f12 | 命中 |
+| plugin.mcp.card-workbench | 源码 | install | `tavern-plugin/lib/card-mcp.js` | createCardWorkbenchRuntime | 170 | ad6f029ef5c0 | 命中 |
+| plugin.mcp.card-workbench | 源码 | install | `tavern-plugin/lib/card-mcp.js` | createMcpHandler | 475 | 56e8023fd5f3 | 命中 |
+| plugin.skill.card-workbench-vs-play | 源码 | install | `tavern-plugin/lib/tools/skills.js` | tavern_read_skill | 50、80、89 | 1f38c4271428、dd36c9446449、c13579f47a5b | 命中 |
+| plugin.skill.card-workbench-vs-play | 源码 | install | `tavern-plugin/lib/tools/skills.js` | tavern_save_skill | 108 | 4943403cfd1e | 命中 |
+| plugin.skill.card-workbench-vs-play | 源码 | install | `tavern-plugin/lib/tools/skills.js` | tavern_use_skill | 68 | b6d958e0df86 | 命中 |
+| plugin.skill.card-workbench-vs-play | 源码 | install | `tavern-plugin/lib/tools/skills.js` | tavern_read_skill_reference | 50、80 | 1f38c4271428、dd36c9446449 | 命中 |
 | plugin.ui.api-version | 源码 | upstream | `tavern-plugin/src/client/features/plugin-extensions.js` | — | 463 | c41b1ec58a1c | 命中 |
 | plugin.ui.panel-stage | 源码 | upstream | `tavern-plugin/src/client/features/plugin-extensions.js` | — | 609 | 2b2e8f20825a | 命中 |
 | plugin.ui.panel-stage | 源码 | upstream | `tavern-plugin/src/client/features/plugin-extensions.js` | — | 604 | 9024066716df | 命中 |

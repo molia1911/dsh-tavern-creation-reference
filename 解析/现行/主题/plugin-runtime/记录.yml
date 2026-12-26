@@ -182,6 +182,52 @@
         路径: tavern-plugin/lib/plugin-api.js
         符号: onTurnSettled
 
+  - 编号: plugin.mcp.card-workbench
+    结论: dsh-tavern card workspace init 在指定目录生成 AGY 与 Codex 项目级卡片工作台配置，登记安装内 Skill，并可把 MCP 指向默认或指定数据目录；dsh-tavern card mcp 使用独立标准输入输出 MCP 运行时直接连接本地人物卡工作台，不依赖酒馆网页服务。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: bin/card-workbench-cli.mjs
+        符号: initCardWorkspace
+      - 来源: 源码
+        根: install
+        路径: bin/card-workbench-cli.mjs
+        符号: resolveMcpInvocation
+      - 来源: 源码
+        根: install
+        路径: bin/card-workbench-cli.mjs
+        符号: runCardMcp
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/card-mcp.js
+        符号: createCardWorkbenchRuntime
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/card-mcp.js
+        符号: createMcpHandler
+
+  - 编号: plugin.skill.card-workbench-vs-play
+    结论: 卡片工作台可读写的用户 Skill 与游玩中的 Skill 不是同一入口。tavern_read_skill 和 tavern_save_skill 面向卡片工作台用户 Skill；tavern_use_skill 加载当前游玩可用 Skill，tavern_read_skill_reference 读取当前 Agent 可用 Skill 的参考文件。游戏内世界书 [skill] 条目属于世界书机制，不能由 tavern_save_skill 创建。
+    类型: 源码确认
+    证据:
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/tools/skills.js
+        符号: tavern_read_skill
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/tools/skills.js
+        符号: tavern_save_skill
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/tools/skills.js
+        符号: tavern_use_skill
+      - 来源: 源码
+        根: install
+        路径: tavern-plugin/lib/tools/skills.js
+        符号: tavern_read_skill_reference
+
   - 编号: plugin.ui.api-version
     结论: 浏览器扩展接口对象当前 apiVersion 为 13；插件仍应按实际方法、能力字段或独立版本判断可用性，不能只凭总版本假定每个较新能力都存在。
     类型: 源码确认
@@ -240,7 +286,7 @@
         符号: registerGameModeView
 
 未确认:
-  - 浏览器接口已结合同提交可读上游源码与安装内参考核对；安装包本身仍只带压缩 client.js，且未逐个在真实浏览器中验证面板、舞台和示例。
+  - 浏览器接口已结合同提交可读上游源码与安装内参考核对；2026-12-25 已在隔离实例验证文字卡、官方 MVU 卡、林微 V2 程序型卡和大肥鱼舞台卡的一条流程，但其他第三方插件的面板、舞台和示例仍未逐个验证。
   - 第三方插件的每个玩法、生成器、MVU 控制器和媒体供应商未逐个审计；本文确认的是公开 API 宿主实现与共享约束。
   - 32 工具、成员持久会话、完整分段结算、卸载竞态和媒体解码未在真实对局全部重放。
-  - 程序型卡的控制器、世界书门控、玩家行动小卡片和后台任务组合未在真实模型对局中逐项重放。
+  - 林微 V2 已验证两轮后台变量更新、原生 MVU 与自定义侧栏并存；电话、购物、日程改写、回退、分叉、窄屏和媒体流程仍未全部重放。自定义侧栏在本次导入后的首次进入中未立即出现，刷新后出现，原因未确认。

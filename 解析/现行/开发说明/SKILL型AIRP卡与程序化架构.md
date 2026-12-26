@@ -22,6 +22,8 @@ AIStudio 最终交付的是 `.dshcard` ZIP 卡包。它包含 `card.json`、`dsh
 
 这些接口的边界见 [程序型人物卡](程序型人物卡.md) 和 [插件接口与变量结算](../主题/plugin-runtime/说明.md)。`dshcard-linwei` 是参考案例，不是固定协议，AIStudio 不应照搬它的角色字段和界面内容。
 
+参考仓库的 `v1.0.0` 是旧全屏教学实现，`v2.0` 才转向这里的普通剧情加 MVU 程序型卡；仓库仍保留旧 `plugin/` 目录。两者的提交、运行方式和本次实机范围见 [新版程序化卡学习](../../外部资料/参考案例/dshcard-linwei/新版程序化卡学习.md)。
+
 如果改用全屏 `gameMode`，普通剧情中原生自动接好的世界书、侧栏、正文媒体和回合生命周期不会自动跟着走，必须另做适配，见 [全屏 gameMode 吸收方案](../../外部资料/参考案例/dshcard-linwei/全屏gameMode吸收方案.md)。
 
 ### 3. 世界书 Skill 是按需读取静态资料
@@ -37,6 +39,8 @@ AIStudio 最终交付的是 `.dshcard` ZIP 卡包。它包含 `card.json`、`dsh
 精确行为见 [世界书召回与注入](../主题/worldbook-recall/说明.md) 和 [记录.yml](../主题/worldbook-recall/记录.yml) 中的 `worldbook.skill.*`。
 
 世界书 Skill 不计算变量，也不执行程序规则。程序型卡需要状态判断时，由控制器或门控处理；需要长篇静态资料按需读时，才使用世界书 Skill。
+
+这里的世界书 `[skill]` 与外部 Agent 使用的卡片工作台 Skill 不是同一层。前者是 AIRP 世界书条目，供游戏内模型用 `tavern_use_skill` 按需读取；后者是安装内的开发说明或用户 Skill，供建卡、适配 MVU、舞台和调试 Agent 使用。外部 Agent 如何把人物卡工具和开发 Skill 挂到专用目录，见 [外部 Agent 使用卡片工作台 MCP 与 Skill](../协同说明/外部Agent的MCP与Skill接入.md)。
 
 ## 三方的具体分界
 
@@ -69,6 +73,8 @@ AIStudio 最终交付的是 `.dshcard` ZIP 卡包。它包含 `card.json`、`dsh
 
 ## 验证入口
 
+- 宿主界面、卡自绘界面和插件界面范围：[宿主页面格局与 AIS 前端边界](../协同说明/宿主页面格局与AIS前端边界.md)
+- 外部 Agent 的项目级 MCP 与 Skill 挂载：[外部 Agent 使用卡片工作台 MCP 与 Skill](../协同说明/外部Agent的MCP与Skill接入.md)
 - 人物卡和卡包结构：[人物卡与卡包](人物卡与卡包.md)
 - 世界书与 Skill 条目：[世界书制作](世界书制作.md)
 - 程序型卡和控制器：[程序型人物卡](程序型人物卡.md)
