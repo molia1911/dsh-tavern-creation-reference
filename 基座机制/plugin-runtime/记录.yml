@@ -2,7 +2,7 @@
 名称: 插件接口与变量结算
 说明文件: 说明.md
 适用版本: 3.7.0
-安装提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+安装提交: 97e5b0779c79a8bf1b671c59746889b8968e04f0
 正文状态: 3.7.0 当前正文已重写；浏览器接口已补同提交可读上游源码证据
 范围: 插件清单与能力、宿主和浏览器扩展、提示词／世界书、玩法、后台任务、变量控制器、持久数据、媒体和停用接口
 
@@ -229,13 +229,13 @@
         符号: tavern_read_skill_reference
 
   - 编号: plugin.ui.api-version
-    结论: 浏览器扩展接口对象当前 apiVersion 为 13；插件仍应按实际方法、能力字段或独立版本判断可用性，不能只凭总版本假定每个较新能力都存在。
+    结论: 浏览器扩展接口对象当前 apiVersion 为 14；插件仍应按实际方法、能力字段或独立版本判断可用性，不能只凭总版本假定每个较新能力都存在。
     类型: 源码确认
     证据:
       - 来源: 源码
         根: upstream
         路径: tavern-plugin/src/client/features/plugin-extensions.js
-        原文片段: "apiVersion: 13,"
+        原文片段: "apiVersion: 14,"
 
   - 编号: plugin.ui.panel-stage
     结论: registerPanel 可声明舞台入口；stageOnly、stageSize、stageReader 和 roundAction 必须与 stage:true 配套，stageSize 只接受 window 或 full。

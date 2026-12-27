@@ -1,6 +1,6 @@
 # DSH Tavern 创建参考
 
-这个仓库是 DSH Tavern 基座、AIStudio 和 Codex／Gemini 等内容 Agent 的共同参考入口。当前基线为 `dsh-profile-tavern 3.7.0`，安装提交 `7222d2fc847bbd7e7891634400736b3a27ab2b0f`。
+这个仓库是 DSH Tavern 基座、AIStudio 和 Codex／Gemini 等内容 Agent 的共同参考入口。当前基线为 `dsh-profile-tavern 3.7.0`，安装提交 `97e5b0779c79a8bf1b671c59746889b8968e04f0`。
 
 ## 三句话入口
 
@@ -28,6 +28,7 @@
 - `基座机制/`：8 个当前主题的说明和可核验记录。
 - `核验/`：核验工具与当前版本结果。
 - `示例与截图/参考案例/dshcard-linwei/`：程序化卡和全屏 `gameMode` 的外部案例学习。
+- `示例与截图/参考案例/tavernweave/`：TavernWeave 3.3.2 的来源许可说明与学习结论。
 - `示例与截图/参考案例/plugin-ui-demo/`：可导入的最小程序型卡、随卡插件源码和插件界面截图说明。
 - `示例与截图/参考截图/DSH-Tavern-3.7.0/`：许可和去敏说明明确的宿主、官方卡和通用程序型卡界面示例截图。
 
@@ -47,7 +48,7 @@ node 核验/工具/check_behaviors.mjs
 python3 核验/工具/check_links.py
 ```
 
-当前结果见 [记录核验](核验/结果/3.7.0-7222d2fc/记录核验.md) 和 [行为断言](核验/结果/3.7.0-7222d2fc/行为断言.md)。
+当前结果见 [记录核验](核验/结果/3.7.0-97e5b077/记录核验.md) 和 [行为断言](核验/结果/3.7.0-97e5b077/行为断言.md)。
 
 ## 范围
 

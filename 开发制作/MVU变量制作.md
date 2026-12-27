@@ -1,6 +1,6 @@
 # MVU 变量制作
 
-对应版本：DSHT 3.7.0 · `7222d2fc847bbd7e7891634400736b3a27ab2b0f`
+对应版本：DSHT 3.7.0 · `97e5b0779c79a8bf1b671c59746889b8968e04f0`
 精确机制见 [MVU 说明](/基座机制/mvu/说明.md)；当前装配和适配流程见安装内 `presets/tavern/skills/adapt-dsht/SKILL.md`。
 
 ## 先判断是否需要 MVU

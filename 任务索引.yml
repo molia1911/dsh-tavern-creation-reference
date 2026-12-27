@@ -2,7 +2,7 @@
 用途: 给 DSH Tavern、AIStudio 和内容 Agent 提供同一份公开任务入口。
 当前基线:
   版本: 3.7.0
-  提交: 7222d2fc847bbd7e7891634400736b3a27ab2b0f
+  提交: 97e5b0779c79a8bf1b671c59746889b8968e04f0
 
 任务:
   - 名称: 三方协作与角色分工
@@ -23,11 +23,18 @@
     本地资料:
       - 路径: 开发制作/README.md
       - 路径: 开发制作/SKILL型AIRP卡与程序化架构.md
+      - 路径: 开发制作/TavernWeave经验在DSH-Tavern中的转化.md
       - 路径: 基座机制/card-package/说明.md
       - 路径: 示例与截图/参考截图/DSH-Tavern-3.7.0/README.md
       - 路径: 示例与截图/参考截图/DSH-Tavern-3.7.0/许可与署名.md
       - 路径: 协作与模板/参考截图与示范案例指引.md
       - 路径: 示例与截图/参考案例/plugin-ui-demo/README.md
+
+  - 名称: 借鉴 TavernWeave 做前后端与程序型卡
+    本地资料:
+      - 路径: 开发制作/TavernWeave经验在DSH-Tavern中的转化.md
+      - 路径: 示例与截图/参考案例/tavernweave/README.md
+      - 路径: 示例与截图/参考案例/tavernweave/来源与许可.md
 
   - 名称: 补充公开参考截图与示范案例
     本地资料:
