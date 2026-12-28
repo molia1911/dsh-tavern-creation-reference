@@ -3,7 +3,7 @@
 来源与许可见 [来源与许可](/示例与截图/参考案例/tavernweave/来源与许可.md)。
 
 - 调查对象：TavernWeaveX 无限月读 `3.3.2`，教程页 <https://liarmttt.github.io/TavernWeave/#tw-capabilities>，仓库提交 `fa4a37cf45df1054395fa00fcee29bb5c7ef3b10`。
-- 对照宿主：本机 DSH Tavern `3.7.0`，安装提交 `97e5b0779c79a8bf1b671c59746889b8968e04f0`（`tavernApi` 为 `8`，`tavernUi.apiVersion` 为 `14`）。
+- 对照宿主：本机 DSH Tavern `3.7.0`，安装提交 `98203e5019c03c1979842134d690c01fd9fdee23`（`tavernApi` 为 `8`，`tavernUi.apiVersion` 为 `14`）。
 
 ## 阅读入口
 

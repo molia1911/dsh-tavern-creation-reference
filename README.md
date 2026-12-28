@@ -1,6 +1,6 @@
 # DSH Tavern 创建参考
 
-这个仓库是 DSH Tavern 基座、AIStudio 和 Codex／Gemini 等内容 Agent 的共同参考入口。当前基线为 `dsh-profile-tavern 3.7.0`，安装提交 `97e5b0779c79a8bf1b671c59746889b8968e04f0`。
+这个仓库是 DSH Tavern 基座、AIStudio 和 Codex／Gemini 等内容 Agent 的共同参考入口。当前基线为 `dsh-profile-tavern 3.7.0`，安装提交 `98203e5019c03c1979842134d690c01fd9fdee23`。
 
 ## 三句话入口
 
@@ -19,6 +19,7 @@
 - **Codex、Gemini 等内容 Agent**：先读 [内容 Agent 创作交接](协作与模板/内容Agent创作交接.md)，按 AIStudio 提供的内容填写位置表创作正文，新会话使用 [Codex 内容创作通用开场模板](协作与模板/Codex通用开场模板.md)。用户明确把人物卡读写或校验任务交给外部 Agent 时，改读 [外部 Agent 使用卡片工作台 MCP 与 Skill](协作与模板/外部Agent的MCP与Skill接入.md)，并使用 [Codex 卡片工作台 MCP 通用开场模板](协作与模板/Codex卡片工作台通用开场模板.md)。
 - **实际验收**：按 [DSH Tavern 验收清单](协作与模板/DSH-Tavern验收清单.md) 在隔离环境中导入 `.dshcard` 并游玩。
 - **界面参考**：对照 [DSH Tavern 3.7.0 界面参考截图](示例与截图/参考截图/DSH-Tavern-3.7.0/README.md) 理解宿主、示例卡、程序型卡插件界面和窄屏布局，查看 [许可与署名](示例与截图/参考截图/DSH-Tavern-3.7.0/许可与署名.md)，并按 [参考截图与示范案例指引](协作与模板/参考截图与示范案例指引.md) 补充后续材料。
+- **未来前端方向**：读 [DSH-Tavern-UI 未来方向与插件前端迁移](开发制作/DSH-Tavern-UI未来方向与插件前端迁移.md) 与 [dsh-tavern-ui 来源与许可](示例与截图/参考案例/dsh-tavern-ui/来源与许可.md)，分清未来组件库和当前宿主已公开的接口。
 - **程序型卡最小示例**：直接导入 [程序型卡插件界面示例](示例与截图/参考案例/plugin-ui-demo/README.md)，或查看其中的 `.dshcard`、卡包源码和截图。
 
 ## 目录
@@ -29,6 +30,7 @@
 - `核验/`：核验工具与当前版本结果。
 - `示例与截图/参考案例/dshcard-linwei/`：程序化卡和全屏 `gameMode` 的外部案例学习。
 - `示例与截图/参考案例/tavernweave/`：TavernWeave 3.3.2 的来源许可说明与学习结论。
+- `示例与截图/参考案例/dsh-tavern-ui/`：未来统一组件库的固定提交、许可与当前边界。
 - `示例与截图/参考案例/plugin-ui-demo/`：可导入的最小程序型卡、随卡插件源码和插件界面截图说明。
 - `示例与截图/参考截图/DSH-Tavern-3.7.0/`：许可和去敏说明明确的宿主、官方卡和通用程序型卡界面示例截图。
 
@@ -48,7 +50,7 @@ node 核验/工具/check_behaviors.mjs
 python3 核验/工具/check_links.py
 ```
 
-当前结果见 [记录核验](核验/结果/3.7.0-97e5b077/记录核验.md) 和 [行为断言](核验/结果/3.7.0-97e5b077/行为断言.md)。
+当前结果见 [记录核验](核验/结果/3.7.0-98203e50/记录核验.md) 和 [行为断言](核验/结果/3.7.0-98203e50/行为断言.md)。
 
 ## 范围
 

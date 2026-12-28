@@ -1,6 +1,6 @@
 # TavernWeave 经验在 DSH Tavern 中的转化
 
-对应基座：DSH Tavern `3.7.0` · 安装提交 `97e5b0779c79a8bf1b671c59746889b8968e04f0`（`tavernApi` 8，`tavernUi.apiVersion` 14）。
+对应基座：DSH Tavern `3.7.0` · 安装提交 `98203e5019c03c1979842134d690c01fd9fdee23`（`tavernApi` 8，`tavernUi.apiVersion` 14）。
 
 参考来源：[TavernWeave 3.3.2 教程与源码学习](/示例与截图/参考案例/tavernweave/README.md)。TavernWeave 原始材料采用 PolyForm Noncommercial License 1.0.0；本文是面向 DSH Tavern 的独立改写与映射，不复制其脚本或教程正文。精确接口以本仓库对应主题 `记录.yml`、当前安装包内 `presets/tavern/skills/` 参考和实际运行时能力为准。
 
